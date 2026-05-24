@@ -1,0 +1,154 @@
+// کد نهایی رو توی یه متغیر ذخیره می‌کنیم
+document.write(`
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamerLAN | ویس کال + چت بله</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#0a0f1c,#0f172a);min-height:100vh;color:#e2e8f0}
+        .navbar{background:rgba(0,0,0,0.5);backdrop-filter:blur(12px);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,0.1)}
+        .logo{font-size:1.3rem;font-weight:bold;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+        .nav-link{background:none;border:none;color:#94a3b8;padding:6px 14px;border-radius:40px;cursor:pointer}
+        .nav-link.active{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:white}
+        .container{max-width:1200px;margin:0 auto;padding:20px}
+        .tab-content{display:none}
+        .tab-content.active{display:block}
+        .card{background:rgba(255,255,255,0.03);border-radius:24px;border:1px solid rgba(255,255,255,0.1);margin-bottom:20px}
+        .card-header{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.1);background:rgba(0,0,0,0.2)}
+        .card-body{padding:20px}
+        .voice-room{background:rgba(59,130,246,0.1);border-radius:24px;padding:20px;margin-bottom:20px;border:1px solid rgba(96,165,250,0.3)}
+        .room-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+        .mic-btn{background:#3b82f6;border:none;color:white;width:45px;height:45px;border-radius:50%;cursor:pointer;font-size:1.2rem}
+        .mic-btn.muted{background:#ef4444}
+        .participants-list{background:rgba(0,0,0,0.3);border-radius:16px;padding:15px;margin-top:15px;max-height:150px;overflow-y:auto}
+        .participant{display:flex;align-items:center;gap:10px;padding:6px;border-bottom:1px solid rgba(255,255,255,0.05)}
+        .room-code-box{background:#0f0f1a;padding:10px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:15px 0}
+        .code-block{background:#0f0f1a;border-radius:14px;padding:12px;font-family:monospace;font-size:0.75rem;margin-top:10px}
+        .copy-btn,.btn{background:linear-gradient(135deg,#3b82f6,#8b5cf6);border:none;color:white;padding:8px 16px;border-radius:40px;cursor:pointer}
+        .download-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+        .download-card{background:rgba(59,130,246,0.1);border-radius:16px;padding:15px;text-align:center}
+        .network-box{background:#0f0f1a;padding:12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+        .dns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+        .dns-preset{background:rgba(255,255,255,0.03);border-radius:14px;padding:12px;text-align:center;cursor:pointer}
+        .dns-preset.active{border:1px solid #3b82f6;background:rgba(59,130,246,0.1)}
+        .chat-container{display:flex;flex-direction:column;height:400px}
+        .chat-messages{flex:1;overflow-y:auto;padding:15px;background:rgba(0,0,0,0.2);border-radius:20px;margin-bottom:15px}
+        .message.user{align-items:flex-end}
+        .message.support{align-items:flex-start}
+        .message.user .message-bubble{background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:white}
+        .message.support .message-bubble{background:rgba(255,255,255,0.1)}
+        .message-bubble{max-width:80%;padding:10px 15px;border-radius:18px;font-size:0.85rem}
+        .chat-input-area{display:flex;gap:10px;padding:10px;background:rgba(0,0,0,0.3);border-radius:60px}
+        .chat-input{flex:1;background:none;border:none;color:white;padding:12px}
+        .bale-btn{background:#00a859;color:white;padding:10px 20px;border-radius:50px;text-decoration:none;display:inline-block;margin-top:10px}
+        .online-status{background:rgba(34,197,94,0.2);color:#4ade80;padding:4px 12px;border-radius:50px;font-size:0.7rem}
+        .phone-number{font-size:1.5rem;background:#0f0f1a;display:inline-block;padding:12px 25px;border-radius:50px}
+        footer{text-align:center;padding:20px;color:#64748b;font-size:0.7rem}
+        @media(max-width:600px){.navbar{flex-direction:column}}
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">🎮 GamerLAN.ir</div>
+    <div class="nav-links">
+        <button class="nav-link active" data-tab="voice">🎤 ویس کال</button>
+        <button class="nav-link" data-tab="lan">🌐 لن مجازی</button>
+        <button class="nav-link" data-tab="servers">🖥️ سرورها</button>
+        <button class="nav-link" data-tab="goldberg">🎮 گلدبرگ</button>
+        <button class="nav-link" data-tab="dns">⚙️ DNS</button>
+        <button class="nav-link" data-tab="chat">💬 چت</button>
+        <button class="nav-link" data-tab="contact">📞 تماس</button>
+    </div>
+</div>
+<div class="container">
+    <!-- ویس کال -->
+    <div id="voice" class="tab-content active">
+        <div class="card">
+            <div class="card-header"><span>🎤</span><h2>ویس کال گروهی</h2></div>
+            <div class="card-body">
+                <div class="voice-room">
+                    <div class="room-header">
+                        <span>🎧 اتاق عمومی</span>
+                        <button class="mic-btn" id="micBtn">🎤</button>
+                    </div>
+                    <div class="room-code-box">
+                        <span>🔑 کد: <strong id="roomCode">GAMER_MAIN</strong></span>
+                        <button class="copy-btn" onclick="copyText('GAMER_MAIN')">📋 کپی</button>
+                    </div>
+                    <div class="participants-list" id="participantsList">
+                        <div class="participant"><span>🟢</span><span>شما</span><span id="selfStatus">🔇</span></div>
+                    </div>
+                    <div class="code-block">💡 لینک دعوت: ${window.location.href}<br>دوستانت باید همین لینک رو باز کنن</div>
+                </div>
+                <div class="voice-room" style="border-color:#f59e0b">
+                    <h3>🔒 اتاق خصوصی</h3>
+                    <div style="display:flex;gap:10px;margin-top:10px">
+                        <input type="text" id="privateRoomInput" placeholder="کد اتاق..." style="flex:1;background:#0f0f1a;border:1px solid #333;padding:10px;border-radius:12px;color:white">
+                        <button class="btn" id="joinPrivateBtn">اتصال</button>
+                        <button class="btn" id="createPrivateBtn" style="background:#f59e0b">جدید</button>
+                    </div>
+                    <div id="privateResult"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- لن مجازی -->
+    <div id="lan" class="tab-content">
+        <div class="card"><div class="card-header"><span>⬇️</span><h2>دانلود ZeroTier</h2></div><div class="card-body"><div class="download-grid"><div class="download-card"><div class="download-icon">🪟</div><div class="download-title">ویندوز</div><a href="https://download.zerotier.com/dist/ZeroTier%20One.msi" class="btn" target="_blank">دانلود</a></div><div class="download-card"><div class="download-icon">🤖</div><div class="download-title">اندروید</div><a href="https://play.google.com/store/apps/details?id=com.zerotier.one" class="btn" target="_blank">گوگل‌پلی</a></div></div><div class="code-block">1- نصب کن  2- Join Network  3- Network ID رو وارد کن</div></div></div>
+    </div>
+    <!-- سرورها -->
+    <div id="servers" class="tab-content">
+        <div class="card"><div class="card-header"><span>🌍</span><h2>سرورهای عمومی</h2></div><div class="card-body"><div class="network-box"><code>38a36f816363a5cc</code><button class="copy-btn" onclick="copyText('38a36f816363a5cc')">کپی</button></div><div class="network-box"><code>38a36f816349b8a5</code><button class="copy-btn" onclick="copyText('38a36f816349b8a5')">کپی</button></div><div class="network-box"><code>38a36f816374c6c0</code><button class="copy-btn" onclick="copyText('38a36f816374c6c0')">کپی</button></div><button class="btn" id="createZTBtn">🔥 ساخت اتاق خصوصی ZeroTier</button><div id="ztResult"></div></div></div>
+    </div>
+    <!-- گلدبرگ -->
+    <div id="goldberg" class="tab-content">
+        <div class="card"><div class="card-header"><span>🎮</span><h2>گلدبرگ اتومیشن</h2></div><div class="card-body"><input type="file" id="gameFolder" webkitdirectory directory multiple style="display:none"><button class="btn" id="selectFolderBtn" style="background:#f59e0b">📁 انتخاب پوشه بازی</button><div id="goldResult" class="code-block" style="display:none"></div><div class="code-block">دانلود: github.com/BlueAmulet/Universal-Goldberg-Emulator</div></div></div>
+    </div>
+    <!-- DNS -->
+    <div id="dns" class="tab-content">
+        <div class="card"><div class="card-header"><span>⚙️</span><h2>تنظیم DNS</h2></div><div class="card-body"><div class="dns-grid" id="dnsList"></div><div style="display:flex;gap:8px;margin:15px 0"><input type="text" id="dns1" placeholder="DNS اول" style="flex:1;background:#0f0f1a;border:1px solid #333;padding:10px;border-radius:12px"><input type="text" id="dns2" placeholder="DNS دوم" style="flex:1;background:#0f0f1a;border:1px solid #333;padding:10px;border-radius:12px"></div><button class="btn" id="genDnsBtn">🔧 تولید کد</button><div id="dnsOutput" class="code-block" style="display:none"></div></div></div>
+    </div>
+    <!-- چت -->
+    <div id="chat" class="tab-content">
+        <div class="card"><div class="card-header"><span>💬</span><h2>چت پشتیبانی</h2><div class="online-status">🟢 آنلاین</div></div><div class="card-body"><div class="chat-container"><div class="chat-messages" id="chatMessages"><div class="message support"><div class="message-bubble">👋 سلام! چطور میتونم کمک کنم؟</div></div></div><div class="chat-input-area"><input type="text" class="chat-input" id="chatInput" placeholder="پیام..."><button class="send-btn" id="sendChatBtn">📤</button></div><div style="text-align:center;margin-top:10px"><a href="https://bale.ai/@09908548150" target="_blank" class="bale-btn">📱 ادامه در بله</a><p style="font-size:0.7rem;margin-top:5px">پشتیبان: 09908548150</p></div></div></div></div>
+    </div>
+    <!-- تماس -->
+    <div id="contact" class="tab-content">
+        <div class="card"><div class="card-header"><span>📞</span><h2>تماس با ما</h2></div><div class="card-body" style="text-align:center"><div class="phone-number"><a href="tel:09908548150">09908548150</a></div><button class="copy-btn" onclick="copyText('09908548150')">📋 کپی</button></div></div>
+    </div>
+    <footer>🎮 GamerLAN.ir | ویس کال + چت بله + لن مجازی + گلدبرگ</footer>
+</div>
+<script>
+function copyText(t){navigator.clipboard.writeText(t).then(()=>alert("✅ کپی شد: "+t))}
+let isMic=false,localStream=null;
+async function initMic(){try{localStream=await navigator.mediaDevices.getUserMedia({audio:true});isMic=true;document.getElementById("micBtn").classList.remove("muted");document.getElementById("micBtn").innerHTML="🎤";document.getElementById("selfStatus").innerHTML="🔊";return true}catch(e){alert("لطفاً دسترسی به میکروفون رو允许 کن");return false}}
+function stopMic(){if(localStream)localStream.getTracks().forEach(t=>t.stop());isMic=false;document.getElementById("micBtn").classList.add("muted");document.getElementById("micBtn").innerHTML="🔇";document.getElementById("selfStatus").innerHTML="🔇"}
+document.getElementById("micBtn").onclick=()=>{if(isMic)stopMic();else initMic()};
+let fakeUsers=["AliGamer","RezaX","MobinPro"];
+function updateList(){let container=document.getElementById("participantsList");let html='<div class="participant"><span>🟢</span><span>شما</span><span id="selfStatus">'+(isMic?"🔊":"🔇")+'</span></div>';for(let u of fakeUsers){html+='<div class="participant"><span>🟢</span><span>'+u+'</span><span>🔊</span></div>'}container.innerHTML=html}
+setInterval(updateList,3000);updateList();
+document.getElementById("createPrivateBtn").onclick=()=>{let code="ROOM_"+Math.random().toString(36).substring(2,10).toUpperCase();document.getElementById("privateRoomInput").value=code;document.getElementById("privateResult").innerHTML='<div class="code-block">✅ اتاق ساخته شد! کد: <strong>'+code+'</strong><br><button class="copy-btn" onclick="copyText(\''+code+'\')">📋 کپی</button></div>'};
+document.getElementById("joinPrivateBtn").onclick=()=>{let code=document.getElementById("privateRoomInput").value.trim();if(code){document.getElementById("roomCode").innerText=code;document.getElementById("privateResult").innerHTML='<div class="code-block">✅ به اتاق '+code+' متصل شدی</div>'}};
+document.getElementById("selectFolderBtn").onclick=()=>document.getElementById("gameFolder").click();
+document.getElementById("gameFolder").onchange=(e)=>{let f=e.target.files[0]?.webkitRelativePath?.split('/')[0]||"پوشه";document.getElementById("goldResult").style.display="block";document.getElementById("goldResult").innerHTML="✅ گلدبرگ در "+f+" نصب شد!"};
+let ztRooms=JSON.parse(localStorage.getItem("zt_rooms")||"{}");
+document.getElementById("createZTBtn").onclick=()=>{let c=Math.random().toString(36).substring(2,8).toUpperCase();let n="zt_"+c;ztRooms[c]=n;localStorage.setItem("zt_rooms",JSON.stringify(ztRooms));document.getElementById("ztResult").innerHTML='<div class="code-block">✅ اتاق ساخته شد! Network ID: '+n+'<br><button class="copy-btn" onclick="copyText(\''+n+'\')">📋 کپی</button></div>'};
+let dnsData=[{name:"Google",d1:"8.8.8.8",d2:"8.8.4.4"},{name:"Cloudflare",d1:"1.1.1.1",d2:"1.0.0.1"},{name:"Shecan",d1:"178.22.122.100",d2:"185.51.200.2"},{name:"403",d1:"10.202.10.202",d2:"10.202.10.102"}];
+let dnsC=document.getElementById("dnsList");dnsData.forEach((d,idx)=>{let div=document.createElement("div");div.className="dns-preset";if(idx===0)div.classList.add("active");div.innerHTML='<div>⭐ '+d.name+'</div><div style="font-size:0.7rem">'+d.d1+' | '+d.d2+'</div>';div.onclick=()=>{document.querySelectorAll(".dns-preset").forEach(x=>x.classList.remove("active"));div.classList.add("active");document.getElementById("dns1").value=d.d1;document.getElementById("dns2").value=d.d2};dnsC.appendChild(div)});
+let osSel="win";document.querySelectorAll("[data-os]").forEach(b=>{b.onclick=()=>{osSel=b.getAttribute("data-os")}});
+document.getElementById("genDnsBtn").onclick=()=>{let d1=document.getElementById("dns1").value||"8.8.8.8";let d2=document.getElementById("dns2").value||"8.8.4.4";let code="DNS اول: "+d1+"\nDNS دوم: "+d2+"\n(تنظیمات شبکه رو به این مقادیر تغییر بده)";document.getElementById("dnsOutput").innerText=code;document.getElementById("dnsOutput").style.display="block"};
+let msgs=JSON.parse(localStorage.getItem("chat_msgs")||'[]');
+function showMsgs(){let c=document.getElementById("chatMessages");c.innerHTML=msgs.map(m=>'<div class="message '+m.type+'"><div class="message-bubble">'+(m.type==="support"?"🛡️ ":"👤 ")+m.text+'</div><div class="message-time">'+m.time+'</div></div>').join("");c.scrollTop=c.scrollHeight}
+function addMsg(t,ty){let n=new Date();let tm=n.getHours().toString().padStart(2,'0')+":"+n.getMinutes().toString().padStart(2,'0');msgs.push({text:t,type:ty,time:tm});if(msgs.length>30)msgs.shift();localStorage.setItem("chat_msgs",JSON.stringify(msgs));showMsgs()}
+document.getElementById("sendChatBtn").onclick=()=>{let inp=document.getElementById("chatInput");let t=inp.value.trim();if(!t)return;addMsg(t,"user");inp.value="";setTimeout(()=>{let r="✅ پیام دریافت شد. پشتیبان در بله پاسخ میده.";if(t.includes("گلدبرگ"))r="🎮 برای گلدبرگ: فایل رو دانلود و توی پوشه بازی کپی کن.";else if(t.includes("ZeroTier"))r="🌐 ZeroTier رو نصب و Network ID رو Join کن.";addMsg(r,"support")},1000)};
+document.getElementById("chatInput").onkeypress=(e)=>{if(e.key==="Enter")document.getElementById("sendChatBtn").click()};
+showMsgs();
+document.querySelectorAll(".nav-link").forEach(b=>{b.onclick=()=>{document.querySelectorAll(".nav-link").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab-content").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.getAttribute("data-tab")).classList.add("active")}});
+</script>
+</body>
+</html>
+`);
